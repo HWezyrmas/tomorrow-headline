@@ -8,14 +8,19 @@ const BARS=[[.22,.28,1.5,260,400],[-.05,.1,1.1,280,420],[.02,.05,.8,320,460],[.1
 const LINES=[420,560,700],T_BY=1250,T_MINT=1760,END=2000;
 const cl=(x)=>Math.max(0,Math.min(1,x)),lerp=(a,b,p)=>a+(b-a)*p,eOut=p=>1-Math.pow(1-p,3),eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const eBack=p=>{const c=1.5;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
-const finish=()=>{h.classList.remove("tt-go");[mark,by,...L].forEach(e=>e.removeAttribute("style"));by.textContent=NAME;rings.forEach(r=>r.removeAttribute("style"));bars.forEach(b=>b.removeAttribute("style"))};
-if(!h.classList.contains("tt-go")){by.textContent=NAME;return}
+const STAGES=[["tt-a",620],["tt-b",1120],["tt-c",1260],["tt-d",1440],["tt-e",1760]],CHROME_END=2300;
+const done=()=>{try{window.__heroResolve&&window.__heroResolve()}catch(e){}};
+const finish=()=>{h.classList.add("tt-hl");[mark,by,...L].forEach(e=>e.removeAttribute("style"));by.textContent=NAME;rings.forEach(r=>r.removeAttribute("style"));bars.forEach(b=>b.removeAttribute("style"))};
+if(!h.classList.contains("tt-go")){by.textContent=NAME;done();return}
 by.textContent="";
 const run=()=>{if(!h.classList.contains("tt-go")){finish();return}
   const hb=H.getBoundingClientRect(),mb=mark.getBoundingClientRect(),cx=hb.width*.5,cy=hb.height*.46,
     mx=mb.left-hb.left+mb.width/2,my=mb.top-hb.top+mb.height/2,dx=cx-mx,dy=cy-my,big=Math.max(innerWidth,innerHeight);
   [mark,by,...L].forEach(e=>e.style.visibility="visible");L.forEach(e=>e.style.clipPath="inset(-10% 50% -10% 50%)");
   try{tthTrack("masthead_headline_played")}catch(e){}
+  // the rest of the masthead arrives around the headline, one piece at a time
+  STAGES.forEach(([c,at])=>setTimeout(()=>h.classList.add(c),at));
+  setTimeout(()=>{h.classList.remove("tt-go",...STAGES.map(s=>s[0]));done()},CHROME_END);
   const t0=performance.now();
   const FR=1000/24;let last=-1;
   (function f(now){const t=Math.floor((now-t0)/FR)*FR;if(t===last){requestAnimationFrame(f);return}last=t;

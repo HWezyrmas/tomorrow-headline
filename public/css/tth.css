@@ -814,8 +814,8 @@ html body .mast h1.tth-h{display:flex;flex-direction:column;align-items:center;a
 .tth-h .tt-fx{position:absolute;inset:0;pointer-events:none}
 .tth-h .tt-ring{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:solid var(--on);opacity:0}
 .tth-h .tt-fx b{position:absolute;display:none;background:var(--on)}
-html.tt-go .tth-h .tt-l,html.tt-go .tth-h .tt-mark,html.tt-go .tth-h .tt-by{visibility:hidden}
-html.tt-go .tth-h .tt-mark{fill:var(--on)}
+html.tt-go:not(.tt-hl) .tth-h .tt-l,html.tt-go:not(.tt-hl) .tth-h .tt-mark,html.tt-go:not(.tt-hl) .tth-h .tt-by{visibility:hidden}
+html.tt-go:not(.tt-hl) .tth-h .tt-mark{fill:var(--on)}
 html[data-look=paper] .mast h1.tth-h,html[data-look=paper] .tth-h .tt-2,html[data-look=paper] .tth-h .tt-1,html[data-look=paper] .tth-h .tt-by{color:#211d2b!important}
 html[data-look=paper] .tth-h .tt-3{color:#1d6e5c!important}
 html[data-look=paper] .tth-h .tt-mark{fill:#1d6e5c}
@@ -836,3 +836,16 @@ html[data-look=paper] .mast .brand .hst.hst2::after{background:repeating-linear-
 .hst2 .h2-hv{position:absolute;left:0;right:0;height:10px;overflow:hidden}.hst2 .h2-t{top:0}.hst2 .h2-b{top:10px}
 .hst2 .h2-hv i{position:absolute;left:0;top:0;width:20px;height:20px;background:url(/tomorrow/img/strip-icons.webp) 0 0/720px 20px no-repeat}
 .hst2 .h2-b i{top:-10px}
+/* page load sequence (js/headline.js): the headline lands first in an empty dark masthead, the sunrise art rises behind it,
+   then the sun, the strip (CRT power-on), the links one by one, and the issue line. Steps like film, never a pop-up. */
+html.tt-go .mast-art,html.tt-go .mast-art-day{opacity:0;transform:translateY(22px);transition:opacity 1.3s cubic-bezier(.2,.7,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1)}
+html.tt-go.tt-a .mast-art,html.tt-go.tt-a .mast-art-day{opacity:1;transform:none}
+html.tt-go .mast .brand-sun{opacity:0;transform:scale(.55);transition:opacity .25s steps(4,end),transform .25s steps(4,end)}
+html.tt-go.tt-b .mast .brand-sun{opacity:1;transform:none}
+html.tt-go .mast .brand .hst2{clip-path:inset(50% 0 50% 0);opacity:0;transition:clip-path .29s steps(6,end),opacity .12s steps(2,end)}
+html.tt-go.tt-c .mast .brand .hst2{clip-path:inset(0);opacity:1}
+html.tt-go .mast .topr nav a{opacity:0;transition:opacity .21s steps(4,end)}
+html.tt-go.tt-d .mast .topr nav a{opacity:1}
+html.tt-go.tt-d .mast .topr nav a:nth-child(2){transition-delay:.08s}html.tt-go.tt-d .mast .topr nav a:nth-child(3){transition-delay:.16s}
+html.tt-go .mast .meta{opacity:0;transform:translateY(8px);transition:opacity .33s steps(6,end),transform .33s steps(6,end)}
+html.tt-go.tt-e .mast .meta{opacity:1;transform:none}

@@ -42,5 +42,5 @@
   let asked=false; try{ asked=sessionStorage.getItem("hsConsentAsked")==="1"; }catch(e){}
   if(asked){ chip.hidden=false; paintChip(); syncChip(); }
   const ask=()=>{ if(asked) return; asked=true; try{ sessionStorage.setItem("hsConsentAsked","1"); }catch(e){} open(false); };
-  (window.__ritualDone||Promise.resolve()).then(()=>setTimeout(ask,1600));
+  (window.__heroDone||window.__ritualDone||Promise.resolve()).then(()=>setTimeout(ask,900));
 })();

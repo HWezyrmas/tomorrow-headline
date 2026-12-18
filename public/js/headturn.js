@@ -23,4 +23,4 @@ function swap(){prev=cur;let k;do{k=Math.floor(Math.random()*IC)}while(k===cur);
 function shuffle(){clearTimeout(tm2);if(still()||document.hidden){tm2=setTimeout(shuffle,1000);return}
   swap();burst++;if(burst<3)tm2=setTimeout(shuffle,200);else{burst=0;tm2=setTimeout(shuffle,2600+Math.random()*900)}}
 if(sl){[tP,bP].forEach(e=>pos(e,0));[tN,bN].forEach(e=>{pos(e,0);e.style.transform="translateY(-100px)"})}
-show(0);(window.__ritualDone||Promise.resolve()).then(()=>{tm=setTimeout(tick,REST);if(sl)tm2=setTimeout(shuffle,1600)})})();
+show(0);(window.__heroDone||window.__ritualDone||Promise.resolve()).then(()=>{tm=setTimeout(tick,2400);if(sl)tm2=setTimeout(shuffle,900)})})();
