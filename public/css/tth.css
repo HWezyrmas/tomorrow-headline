@@ -810,7 +810,7 @@ html body .mast h1.tth-h{display:flex;flex-direction:column;align-items:center;a
 .tth-h .tt-2{color:var(--on)}
 .tth-h .tt-3{color:var(--mint);margin-top:.07em}
 .tth-h .tt-2 i{font-style:normal;display:inline-block;-webkit-mask:linear-gradient(#000 0 54%,transparent 54%),repeating-linear-gradient(#000 0 .055em,transparent .055em .095em);mask:linear-gradient(#000 0 54%,transparent 54%),repeating-linear-gradient(#000 0 .055em,transparent .055em .095em)}
-.tth-h .tt-by{display:block;font-size:clamp(12px,.135em,24px);letter-spacing:var(--tt-ls,.3em);padding-left:var(--tt-ls,.3em);margin-top:1.4em;color:var(--on);opacity:.85;min-height:1.1em}
+.tth-h .tt-by{display:block;font-size:clamp(12px,.135em,24px);letter-spacing:var(--tt-ls,.3em);padding-left:0;margin-right:calc(-1 * var(--tt-ls,.3em));margin-top:1.4em;color:var(--on);opacity:.85;min-height:1.1em}
 .tth-h .tt-fx{position:absolute;inset:0;pointer-events:none}
 .tth-h .tt-ring{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:solid var(--on);opacity:0}
 .tth-h .tt-fx b{position:absolute;display:none;background:var(--on)}
