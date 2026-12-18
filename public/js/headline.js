@@ -1,5 +1,5 @@
 /* masthead headline: the closing lockup of the title sequence, played once the page is ready.
-   It steps at 30 frames a second, like the film, rather than the screen's own rate.
+   It steps at 24 frames a second, like film, rather than the screen's own rate.
    Standard mode and reduced motion get the finished lockup with no movement. */
 (()=>{const h=document.documentElement,H=document.querySelector(".tth-h");if(!H)return;
 const mark=H.querySelector(".tt-mark"),L=[...H.querySelectorAll(".tt-l")],by=H.querySelector(".tt-by"),rings=[...H.querySelectorAll(".tt-ring")],bars=[...H.querySelectorAll(".tt-fx b")];
@@ -17,7 +17,7 @@ const run=()=>{if(!h.classList.contains("tt-go")){finish();return}
   [mark,by,...L].forEach(e=>e.style.visibility="visible");L.forEach(e=>e.style.clipPath="inset(-10% 50% -10% 50%)");
   try{tthTrack("masthead_headline_played")}catch(e){}
   const t0=performance.now();
-  const FR=1000/30;let last=-1;
+  const FR=1000/24;let last=-1;
   (function f(now){const t=Math.floor((now-t0)/FR)*FR;if(t===last){requestAnimationFrame(f);return}last=t;
     // the star: punches in at the centre of the lockup, then settles into its place above THE
     const pop=lerp(1.5,1,eBack(cl(t/170))),mv=eIO(cl((t-380)/220)),mint=t>=T_MINT;
