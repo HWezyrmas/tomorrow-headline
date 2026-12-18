@@ -74,7 +74,7 @@ const CONSENT_HTML = `<section class="cns" id="cns" role="region" aria-labelledb
 function lead(i: Issue, all: Issue[]) {
   const latest = all[0];
   const note = i !== latest
-    ? `<div class="old-note"><div class="wrap"><span>You're reading an earlier issue, No. ${pad(i.n)}.</span><a href="${href(latest)}" data-issue="${latest.n}">Read the current issue, No. ${pad(latest.n)}</a></div></div>\n`
+    ? `<div class="old-note"><div class="wrap"><span>You're reading an earlier issue, No. ${pad(i.n)}.</span><a href="${href(latest)}" data-issue="${latest.n}" data-label="${esc(latest.dateLabel)}">Read the current issue, No. ${pad(latest.n)}</a></div></div>\n`
     : "";
   const newer = all.find((x) => x.n === i.n + 1);
   const nextLine = newer
@@ -147,7 +147,7 @@ function archive(i: Issue, all: Issue[]) {
   const latest = all[0];
   return `<section class="band dark" id="archive" aria-labelledby="arH"><div class="wrap">
   <div class="sechead"><img src="${BASE}/img/ic-next.png" alt=""><h3 id="arH">${i === latest ? "Earlier issues" : "Other issues"}</h3></div>
-  <div class="arch">${others.map((x) => `<a class="ac" href="${href(x)}" data-issue="${x.n}"><img src="${asset(x, x.thumb)}" alt="" loading="lazy"><div>${x.tags[0] ? tag(x.tags[0]) : ""}<b>${esc(x.title)}</b><span class="by">No. ${pad(x.n)}, ${esc(x.dateLabel)}${x === latest ? "&nbsp;&nbsp;/&nbsp;&nbsp;Current issue" : ""}</span></div>${BOOKMARK}</a>`).join("")}</div>
+  <div class="arch">${others.map((x) => `<a class="ac" href="${href(x)}" data-issue="${x.n}" data-label="${esc(x.dateLabel)}"><img src="${asset(x, x.thumb)}" alt="" loading="lazy"><div>${x.tags[0] ? tag(x.tags[0]) : ""}<b>${esc(x.title)}</b><span class="by">No. ${pad(x.n)}, ${esc(x.dateLabel)}${x === latest ? "&nbsp;&nbsp;/&nbsp;&nbsp;Current issue" : ""}</span></div>${BOOKMARK}</a>`).join("")}</div>
 </div></section>`;
 }
 
@@ -159,7 +159,7 @@ function next(i: Issue, all: Issue[]) {
     <h3 id="nxH">${esc(newer.title)}</h3>
     <p>${esc(newer.dek)}</p>
   </div>
-  <a class="cta" href="${href(newer)}" data-issue="${newer.n}">Read No. ${pad(newer.n)}</a>
+  <a class="cta" href="${href(newer)}" data-issue="${newer.n}" data-label="${esc(newer.dateLabel)}">Read No. ${pad(newer.n)}</a>
 </div></section>`;
   return `<section class="band light" id="next" aria-labelledby="nxH"><div class="wrap next">
   <div>
@@ -174,7 +174,7 @@ function next(i: Issue, all: Issue[]) {
 function tiles(i: Issue, all: Issue[]) {
   const ix = all.indexOf(i), st = Math.max(0, Math.min(ix - 1, all.length - 3));
   const win = all.slice(st, st + 3);
-  return win.map((x) => `<a class="iss-i${x === i ? " cur" : ""}" role="menuitem" href="${x === i ? "#top" : href(x)}"${x === i ? "" : ` data-issue="${x.n}"`}><img src="${asset(x, x.thumb)}" alt=""><span>No. ${pad(x.n)}${x === i ? "<em>Now</em>" : x === all[0] ? "<em>Current</em>" : ""}</span></a>`).join("")
+  return win.map((x) => `<a class="iss-i${x === i ? " cur" : ""}" role="menuitem" href="${x === i ? "#top" : href(x)}"${x === i ? "" : ` data-issue="${x.n}" data-label="${esc(x.dateLabel)}"`}><img src="${asset(x, x.thumb)}" alt=""><span>No. ${pad(x.n)}${x === i ? "<em>Now</em>" : x === all[0] ? "<em>Current</em>" : ""}</span></a>`).join("")
     + `<a class="iss-i iss-all" role="menuitem" href="#archive"><i aria-hidden="true">&#8594;</i><span>All</span></a>`;
 }
 
@@ -183,6 +183,8 @@ export function renderIssue(i: Issue, all: Issue[] = allIssues(), isHome = false
   const dis = ' aria-disabled="true" tabindex="-1"';
   const map: Record<string, string> = {
     N: String(i.n),
+    LABEL: esc(i.dateLabel),
+    LATEST: String(all[0].n),
     HEAD_META: headMeta(i, isHome),
     ANALYTICS_HEAD: analyticsHead(i),
     RITUAL: `<script>${RITUAL()}</script>`,
@@ -196,9 +198,9 @@ export function renderIssue(i: Issue, all: Issue[] = allIssues(), isHome = false
     ARCHIVE: archive(i, all),
     NEXT: next(i, all),
     NEWER_HREF: newer ? href(newer) : "#",
-    NEWER_ATTR: newer ? ` data-issue="${newer.n}"` : dis,
+    NEWER_ATTR: newer ? ` data-issue="${newer.n}" data-label="${esc(newer.dateLabel)}"` : dis,
     OLDER_HREF: older ? href(older) : "#",
-    OLDER_ATTR: older ? ` data-issue="${older.n}"` : dis,
+    OLDER_ATTR: older ? ` data-issue="${older.n}" data-label="${esc(older.dateLabel)}"` : dis,
     STRIP_NO: `No. ${pad(i.n)}`,
     STRIP_DATE: esc(i.dateLabel),
     ISSUE_TILES: tiles(i, all),

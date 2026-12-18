@@ -55,7 +55,7 @@ Front matter keys: `number`, `date` (YYYY-MM), `title`, `dek`, `tags`, `cover`, 
 - Check every visual change in a browser on desktop and phone sizes before calling it done.
 - The masthead and dock keep the identity in every look (Original, Paper, Midnight).
 
-## Parked
+## Notes and parked items
 
-- The "time travel" panel between issues (counting months) is parked. Switching issues currently uses a plain slide (cross-document view transitions, older from the right, newer from the left). Ask Hamza before bringing the panel back.
+- Switching issues: a calm "time travel" panel counts the months (`public/js/timetravel.js`), then the page slides via cross-document view transitions (older from the right, newer from the left). Every issue link carries `data-issue` and `data-label`. It is not parked; keep it.
 - Email newsletter: not yet. "Follow via RSS" is the call to action until Hamza picks a sending tool.
