@@ -3,7 +3,12 @@
    Standard mode and reduced motion get the finished lockup with no movement. */
 (()=>{const h=document.documentElement,H=document.querySelector(".tth-h");if(!H)return;
 const mark=H.querySelector(".tt-mark"),L=[...H.querySelectorAll(".tt-l")],by=H.querySelector(".tt-by"),rings=[...H.querySelectorAll(".tt-ring")],bars=[...H.querySelectorAll(".tt-fx b")];
-const NAME="HAMZA SEIN",TYPE=[[0,"H"],[50,"H•"],[100,"HA•"],[150,"HAM•Z"],[210,"HAMZ4"],[270,"HAMZA S"],[330,"HAMZA S3"],[390,"HAMZA SEI"],[450,NAME]];
+const NAME=by.textContent.trim(),GL="•×+#/4370";
+// the motto types in with a glitch character leading, a few letters per frame
+const TYPE=[];for(let i=1,k=0;i<=NAME.length;i+=3,k++){const s=NAME.slice(0,i);TYPE.push([k*40,i<NAME.length?s+GL[k%GL.length]:s])}TYPE.push([TYPE.length*40,NAME]);
+// the motto spans exactly the width of TOMORROW: letter spacing measured to fit, a matching indent keeps it centred
+function fit(){const w=H.querySelector(".tt-2").getBoundingClientRect().width,keep=by.textContent;by.style.letterSpacing="0px";by.style.paddingLeft="0px";by.textContent=NAME;
+  const nat=by.getBoundingClientRect().width,ls=Math.max(1,(w-nat)/(NAME.length-1));by.textContent=keep;H.style.setProperty("--tt-ls",ls+"px");by.style.letterSpacing="";by.style.paddingLeft=""}
 const BARS=[[.22,.28,1.5,260,400],[-.05,.1,1.1,280,420],[.02,.05,.8,320,460],[.12,.06,1.7,350,480],[-.12,.04,.9,380,500],[.3,.03,2.2,420,520]];
 const LINES=[420,560,700],T_BY=1250,T_MINT=1760,END=2000;
 const cl=(x)=>Math.max(0,Math.min(1,x)),lerp=(a,b,p)=>a+(b-a)*p,eOut=p=>1-Math.pow(1-p,3),eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
@@ -11,9 +16,10 @@ const eBack=p=>{const c=1.5;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
 const STAGES=[["tt-a",620],["tt-b",1120],["tt-c",1260],["tt-d",1440],["tt-e",1760]],CHROME_END=2300;
 const done=()=>{try{window.__heroResolve&&window.__heroResolve()}catch(e){}};
 const finish=()=>{h.classList.add("tt-hl");[mark,by,...L].forEach(e=>e.removeAttribute("style"));by.textContent=NAME;rings.forEach(r=>r.removeAttribute("style"));bars.forEach(b=>b.removeAttribute("style"))};
+addEventListener("resize",()=>requestAnimationFrame(fit));document.fonts.ready.then(fit);
 if(!h.classList.contains("tt-go")){by.textContent=NAME;done();return}
 by.textContent="";
-const run=()=>{if(!h.classList.contains("tt-go")){finish();return}
+const run=()=>{fit();if(!h.classList.contains("tt-go")){finish();return}
   const hb=H.getBoundingClientRect(),mb=mark.getBoundingClientRect(),cx=hb.width*.5,cy=hb.height*.46,
     mx=mb.left-hb.left+mb.width/2,my=mb.top-hb.top+mb.height/2,dx=cx-mx,dy=cy-my,big=Math.max(innerWidth,innerHeight);
   [mark,by,...L].forEach(e=>e.style.visibility="visible");L.forEach(e=>e.style.clipPath="inset(-10% 50% -10% 50%)");
