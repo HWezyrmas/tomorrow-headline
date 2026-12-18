@@ -4,7 +4,7 @@
   const LIVE=/(^|\.)hamzasein\.com$/.test(location.hostname), KEY="hsConsent";
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let state=null;
-  try{ if(LIVE){ const j=JSON.parse(localStorage.getItem(KEY)||"null"); if(j&&(j.v==="yes"||j.v==="no")) state=j.v; } }catch(e){}
+  try{ const j=JSON.parse(localStorage.getItem(KEY)||"null"); if(j&&(j.v==="yes"||j.v==="no")) state=j.v; }catch(e){}
   /* details toggle lives inside the panel, under the buttons */
   const main=cs.querySelector(".cns-main"), more=cs.querySelector(".cns-more");
   main.insertBefore(more, cs.querySelector(".cns-brk")); more.hidden=false; more.style.marginLeft="0";
@@ -26,7 +26,7 @@
     cs.classList.add("out"); setTimeout(()=>{ cs.classList.remove("on","out"); cs.hidden=true; syncChip(); },360); }
   function choose(v){
     const was=state; state=v; paintChip();
-    try{ if(LIVE) localStorage.setItem(KEY,JSON.stringify({v,t:new Date().toISOString(),ver:1})); }catch(e){}
+    try{ localStorage.setItem(KEY,JSON.stringify({v,t:new Date().toISOString(),ver:1})); }catch(e){}
     const p=window.posthog;
     try{ if(p){ if(v==="yes"){ p.opt_in_capturing(); try{ p.startSessionRecording&&p.startSessionRecording(); }catch(e){} } else p.opt_out_capturing(); } }catch(e){}
     try{ window.track&&track(v==="yes"?"Consent: accepted":"Consent: declined",{changed:!!was}); }catch(e){}
@@ -38,6 +38,9 @@
   addEventListener("keydown",e=>{ if(e.key==="Escape"&&cs.classList.contains("on")&&state) close(); });
   if(state){ chip.hidden=false; paintChip(); syncChip(); return; }
   /* first visit: ask once the intro has landed */
-  let asked=false; const ask=()=>{ if(asked) return; asked=true; open(false); };
+  /* ask once per visit: moving between issues without answering doesn't bring it back */
+  let asked=false; try{ asked=sessionStorage.getItem("hsConsentAsked")==="1"; }catch(e){}
+  if(asked){ chip.hidden=false; paintChip(); syncChip(); }
+  const ask=()=>{ if(asked) return; asked=true; try{ sessionStorage.setItem("hsConsentAsked","1"); }catch(e){} open(false); };
   (window.__ritualDone||Promise.resolve()).then(()=>setTimeout(ask,1600));
 })();
