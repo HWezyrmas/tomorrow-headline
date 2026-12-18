@@ -829,3 +829,10 @@ html[data-look=paper] .tth-h .tt-ring{border-color:#211d2b}html[data-look=paper]
 html[data-look=paper] .mast .hst.hst2{background:#0a0620!important;border:1px solid #0a0620!important}
 html[data-look=paper] .mast .hst.hst2 b{background:none;color:#f3efff}
 html[data-look=paper] .mast .brand .hst.hst2::after{background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+/* strip v2: a window that shuffles through the icon set with the intro's half-split reel swap */
+.hst2 .h2-mk{margin:0 10px 0 2px}
+.hst2 .h2-dv{display:block;width:1px;height:16px;align-self:center;background:rgba(233,228,255,.22);flex:none}
+.hst2 .h2-sl{position:relative;display:block;width:20px;height:20px;align-self:center;margin:0 10px 0 10px;flex:none}
+.hst2 .h2-hv{position:absolute;left:0;right:0;height:10px;overflow:hidden}.hst2 .h2-t{top:0}.hst2 .h2-b{top:10px}
+.hst2 .h2-hv i{position:absolute;left:0;top:0;width:20px;height:20px;background:url(/tomorrow/img/strip-icons.webp) 0 0/720px 20px no-repeat}
+.hst2 .h2-b i{top:-10px}
