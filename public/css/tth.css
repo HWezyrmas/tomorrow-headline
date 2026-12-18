@@ -821,3 +821,11 @@ html[data-look=paper] .tth-h .tt-3{color:#1d6e5c!important}
 html[data-look=paper] .tth-h .tt-mark{fill:#1d6e5c}
 html[data-look=paper] .tth-h .tt-ring{border-color:#211d2b}html[data-look=paper] .tth-h .tt-fx b{background:#211d2b}
 @media(max-width:600px){html body .mast h1.tth-h{font-size:19vw}}
+/* strip v2: your head turning slowly in a mint window, the name, the intro's star */
+.hst.hst2{height:32px;background:#0a0620;border:1px solid rgba(233,228,255,.3)!important;border-radius:8px 2px 2px 2px!important}
+.hst2 .h2-hd{display:block;width:32px;flex:none;background:#3cffd0 url(/tomorrow/img/head-turn.webp) 0 0/768px 32px no-repeat}
+.hst.hst2 b{background:none;color:#f3efff;font:400 15px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.2em;padding:0 9px 0 13px!important}
+.hst2 .h2-mk{width:12px;height:12px;align-self:center;margin:0 11px 0 2px;fill:#3cffd0;flex:none}
+html[data-look=paper] .mast .hst.hst2{background:#0a0620!important;border:1px solid #0a0620!important}
+html[data-look=paper] .mast .hst.hst2 b{background:none;color:#f3efff}
+html[data-look=paper] .mast .brand .hst.hst2::after{background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
