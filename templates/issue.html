@@ -8,12 +8,13 @@
 <link rel="alternate" type="application/rss+xml" title="The Tomorrow Headline" href="/tomorrow/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tomorrow:wght@500;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Tomorrow:wght@500;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tomorrow/css/tth.css">
 <script>/* experience settings + analytics hook: mode is Dial-up unless the visitor chose Standard */
 (()=>{let m="dialup";try{m=localStorage.getItem("tth-mode")||"dialup"}catch(e){}
 const h=document.documentElement;h.classList.toggle("mode-std",m==="standard");
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("rm");
+if(!h.classList.contains("rm")&&!h.classList.contains("mode-std"))h.classList.add("tt-go");
 let lk="original",ts=1;try{lk=localStorage.getItem("tth-look")||"original";ts=parseFloat(localStorage.getItem("tth-ts"))||1}catch(e){}h.dataset.look=lk;h.style.setProperty("--ts",ts);
 window.tthMode=()=>h.classList.contains("mode-std")?"standard":"dialup";
 window.tthTrack=(n,p)=>{(window.tthEvents=window.tthEvents||[]).push({n,p:p||{},t:Date.now()});try{if(window.posthog&&posthog.capture)posthog.capture(n,p)}catch(e){}};})();
@@ -40,7 +41,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-issue]");
 <rect x="56" y="21" width="38" height="14"/>
 <path d="M80 35h14v11a10 10 0 0 1-10 10H56V42h24z"/></clipPath></defs><g clip-path="url(#tc10)"><rect x="0" y="0.0" width="96" height="4" fill="#5200ff"/><rect x="0" y="6.2" width="96" height="4" fill="#5200ff"/><rect x="0" y="12.4" width="96" height="4" fill="#7b5cff"/><rect x="0" y="18.6" width="96" height="4" fill="#7b5cff"/><rect x="0" y="24.8" width="96" height="4" fill="#a99bff"/><rect x="0" y="31.0" width="96" height="4" fill="#a99bff"/><rect x="0" y="37.2" width="96" height="4" fill="#3cffd0"/><rect x="0" y="43.4" width="96" height="4" fill="#3cffd0"/><rect x="0" y="49.6" width="96" height="4" fill="#f2b33d"/><rect x="0" y="55.8" width="96" height="4" fill="#f2b33d"/></g></svg></span></a><span class="topr"><nav aria-label="Site"><a href="#archive">Issues</a><a href="https://hamzasein.com">About</a><a href="/tomorrow/rss.xml">RSS</a></nav></span></div>
   <div class="wb" id="wb" hidden role="region" aria-label="Resume reading"></div>
-  <h1><span>The Tomorrow</span> Headline</h1>
+  <h1 class="tth-h" aria-label="The Tomorrow Headline"><svg class="tt-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M49.3 93.8C49.1 93.6 48.5 91.7 48.0 89.6C43.3 69.0 31.0 56.9 10.4 52.8C6.5 52.0 5.0 51.3 5.0 50.4C5.0 49.2 6.1 48.7 9.6 47.9C20.3 45.7 28.6 41.6 34.8 35.4C41.0 29.1 45.2 21.3 47.8 11.2C48.9 6.8 49.6 5.4 50.4 6.2C50.6 6.4 51.2 8.5 51.7 10.8C53.9 21.7 57.4 29.0 63.5 35.2C69.7 41.6 77.5 45.4 89.2 47.8C94.3 48.8 95.0 49.1 95.0 50.2C95.0 51.2 93.5 51.8 88.2 52.9C80.9 54.5 74.3 57.5 68.9 61.6C60.6 67.9 53.9 79.0 51.6 90.2C50.9 93.8 50.5 94.5 49.3 93.8ZM51.1 67.7C52.1 64.8 54.7 60.5 56.9 58.0C59.3 55.3 63.8 52.5 67.7 51.1C68.3 50.9 67.9 50.7 65.8 49.9C62.5 48.5 60.4 47.2 57.7 44.7C55.1 42.1 52.6 38.2 51.2 34.4L50.1 31.5L49.3 33.9C46.8 40.9 41.4 46.8 34.9 49.6L32.1 50.8L34.8 52.1C41.5 55.3 46.7 61.2 49.1 68.2C49.5 69.3 49.9 70.3 50.0 70.3C50.1 70.3 50.6 69.1 51.1 67.7Z"/></svg><span class="tt-l tt-1" aria-hidden="true">The</span><span class="tt-l tt-2" aria-hidden="true">T<i>o</i>m<i>o</i>rr<i>o</i>w</span><span class="tt-l tt-3" aria-hidden="true">Headline</span><span class="tt-by" aria-hidden="true">Hamza Sein</span><span class="tt-fx" aria-hidden="true"><i class="tt-ring"></i><i class="tt-ring"></i><i class="tt-ring"></i><b></b><b></b><b></b><b></b><b></b><b></b></span></h1>
   <div class="meta"><span>{{ISSUE_META}}</span><span>Telecom, AI and the products in between</span></div>
 </div></header>
 
@@ -119,6 +120,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-issue]");
 <script src="/tomorrow/js/stripfx.js"></script>
 <script src="/tomorrow/js/brandsun.js"></script>
 <script src="/tomorrow/js/timetravel.js"></script>
+<script src="/tomorrow/js/headline.js"></script>
 {{ANALYTICS_BODY}}
 </body>
 </html>
