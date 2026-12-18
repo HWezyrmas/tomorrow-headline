@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-issue="{{N}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{HEAD_META}}
+<link rel="icon" href="/tomorrow/img/favicon-sun.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="The Tomorrow Headline" href="/tomorrow/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tomorrow:wght@500;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tomorrow/css/tth.css">
+<script>/* experience settings + analytics hook: mode is Dial-up unless the visitor chose Standard */
+(()=>{let m="dialup";try{m=localStorage.getItem("tth-mode")||"dialup"}catch(e){}
+const h=document.documentElement;h.classList.toggle("mode-std",m==="standard");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("rm");
+let lk="original",ts=1;try{lk=localStorage.getItem("tth-look")||"original";ts=parseFloat(localStorage.getItem("tth-ts"))||1}catch(e){}h.dataset.look=lk;h.style.setProperty("--ts",ts);
+window.tthMode=()=>h.classList.contains("mode-std")?"standard":"dialup";
+window.tthTrack=(n,p)=>{(window.tthEvents=window.tthEvents||[]).push({n,p:p||{},t:Date.now()});try{if(window.posthog&&posthog.capture)posthog.capture(n,p)}catch(e){}};})();
+</script>
+<script>/* issue to issue: the page slides like switching desktops on a Mac (older from the right, newer from the left) */
+(()=>{const K="tth-vt",get=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
+addEventListener("pageswap",e=>{const d=get();if(e.viewTransition&&d)e.viewTransition.types.add(d)});
+addEventListener("pagereveal",e=>{if(!e.viewTransition)return;const d=get();try{sessionStorage.removeItem(K)}catch(_){}
+  if(!d||document.documentElement.classList.contains("mode-std"))e.viewTransition.skipTransition();else e.viewTransition.types.add(d)});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-issue]");if(!a)return;const to=+a.dataset.issue,from=+document.documentElement.dataset.issue;
+  if(to&&from&&to!==from){try{sessionStorage.setItem(K,to<from?"older":"newer")}catch(_){}}},true);})();
+</script>
+{{ANALYTICS_HEAD}}
+</head>
+<body id="top">
+{{RITUAL}}
+
+
+<header class="band dark mast"><picture class="mast-pic"><source media="(max-width:600px)" srcset="/tomorrow/img/header-tall.webp" width="1024" height="1536"><img class="mast-art" src="/tomorrow/img/header-wide.webp" alt="" width="1536" height="512" loading="lazy"></picture><picture class="mast-day"><source media="(max-width:600px)" srcset="/tomorrow/img/header-day-tall.webp" width="1024" height="1535"><img class="mast-art-day" src="/tomorrow/img/header-day-wide.webp" alt="" width="2170" height="725" loading="lazy"></picture><div class="wrap">
+  <div class="bar"><a class="brand" href="/tomorrow" aria-label="The Tomorrow Headline, by Hamza Sein"><span class="sun-glow brand-sun" aria-hidden="true"><span class="sun"><i></i></span></span><span class="hst" role="img" aria-label="Hamza Sein"><i class="hst-tab" aria-hidden="true"></i><i class="hst-hd" aria-hidden="true"></i><b aria-hidden="true">HAMZA SEIN</b><span class="hst-bc" aria-hidden="true"><i style="height:18.15px;width:1.19px"></i><i style="height:18.15px;width:2.38px"></i><i style="height:14.85px;width:1.19px"></i><i style="height:18.15px;width:1.19px"></i><i style="height:18.15px;width:2.04px"></i><i style="height:16.50px;width:1.19px"></i><i style="height:18.15px;width:1.00px"></i><i style="height:18.15px;width:1.19px"></i><i style="height:14.85px;width:2.38px"></i><i style="height:18.15px;width:1.19px"></i><i style="height:18.15px;width:1.53px"></i></span><svg class="hst-mk" viewBox="0 0 96 56" aria-hidden="true"><defs><clipPath id="tc10"><path d="M0 9a9 9 0 0 1 9-9h11v56H9a9 9 0 0 1-9-9z"/>
+<path d="M31 0h10a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9H31z"/>
+<rect x="19" y="22" width="13" height="12"/>
+<path d="M56 10a10 10 0 0 1 10-10h28v14H70v8h-14z"/>
+<rect x="56" y="21" width="38" height="14"/>
+<path d="M80 35h14v11a10 10 0 0 1-10 10H56V42h24z"/></clipPath></defs><g clip-path="url(#tc10)"><rect x="0" y="0.0" width="96" height="4" fill="#5200ff"/><rect x="0" y="6.2" width="96" height="4" fill="#5200ff"/><rect x="0" y="12.4" width="96" height="4" fill="#7b5cff"/><rect x="0" y="18.6" width="96" height="4" fill="#7b5cff"/><rect x="0" y="24.8" width="96" height="4" fill="#a99bff"/><rect x="0" y="31.0" width="96" height="4" fill="#a99bff"/><rect x="0" y="37.2" width="96" height="4" fill="#3cffd0"/><rect x="0" y="43.4" width="96" height="4" fill="#3cffd0"/><rect x="0" y="49.6" width="96" height="4" fill="#f2b33d"/><rect x="0" y="55.8" width="96" height="4" fill="#f2b33d"/></g></svg></span></a><span class="topr"><nav aria-label="Site"><a href="#archive">Issues</a><a href="https://hamzasein.com">About</a><a href="/tomorrow/rss.xml">RSS</a></nav></span></div>
+  <div class="wb" id="wb" hidden role="region" aria-label="Resume reading"></div>
+  <h1><span>The Tomorrow</span> Headline</h1>
+  <div class="meta"><span>{{ISSUE_META}}</span><span>Telecom, AI and the products in between</span></div>
+</div></header>
+
+{{LEAD}}
+
+{{PAUSE_1}}
+
+{{SIGNAL}}
+
+{{NUMBER}}
+
+{{PAUSE_2}}
+
+{{BUILD}}
+
+{{ARCHIVE}}
+
+{{NEXT}}
+
+<span class="rp-live" aria-live="polite"></span>
+<button type="button" class="sv" hidden>Save this thought</button>
+<nav class="hn" id="secnav" aria-label="Sections">
+    <span class="hn-depth" aria-hidden="true"></span><span class="hn-slab" aria-hidden="true"></span>
+    <div class="is-strip" role="group" aria-label="Issues"><a class="is-nav is-new" href="{{NEWER_HREF}}"{{NEWER_ATTR}} aria-label="Newer issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><button type="button" class="is-mid" aria-label="All issues"><b>{{STRIP_NO}}</b><span>{{STRIP_DATE}}</span></button><a class="is-nav is-old" href="{{OLDER_HREF}}"{{OLDER_ATTR}} aria-label="Older issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><canvas class="is-fx" aria-hidden="true"></canvas></div>
+    <div class="hn-frame"><span class="hn-prog" role="progressbar" aria-label="Reading progress for this issue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></span><div class="hn-dock">
+      <a class="hn-item" href="#signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 10v11M8 21l4-11 4 11M9.5 17h5"/><path d="M8.5 7.5a5 5 0 0 1 7 0M5.5 4.5a9.2 9.2 0 0 1 13 0"/></svg><span>Signal</span></a>
+      <a class="hn-item" href="#number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 8.5h17M3 15.5h17"/></svg><span>Number</span></a>
+      <a class="hn-item" href="#build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 5 5L12 18a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2Z"/><path d="M4 7 2 9.5 4 12M8 4.5 6.5 12"/></svg><span>Build</span></a>
+      <a class="hn-item hn-rd" href="reader" role="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rdPop" aria-label="Reading settings and saved thoughts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 19 8 5h1l5 14M5 14h7"/><path d="M15 19c0-2 1.3-3 3-3s3 .6 3 3v-5c0-1.6-1-2.5-2.8-2.5-1.1 0-2 .4-2.6 1"/></svg><span>Reader</span><b class="rp-cnt" hidden>0</b></a>
+      <a class="hn-item hn-accent" href="https://hamzasein.com" aria-label="Hamza Sein, main site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></svg><span>My site</span></a>
+    </div><canvas class="hn-fx" aria-hidden="true"></canvas></div>
+    <a href="#top" class="hn-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+      <div class="iss-pop rd-pop" id="rdPop" role="dialog" aria-label="Reading session" hidden><div class="rd-in">
+      <div class="rd-head"><span class="rp-l">Reading session</span><span class="rp-bar"><i></i></span><span class="rp-p">0%</span><span class="rp-s"></span><span class="rp-t"></span></div>
+      <div class="rd-tabs" role="tablist"><button type="button" role="tab" id="tabSet" aria-selected="true" aria-controls="rpSet" data-tab="set">Settings</button><button type="button" role="tab" id="tabLib" aria-selected="false" aria-controls="rpLib" data-tab="lib">Saved</button><button type="button" role="tab" id="tabIss" aria-selected="false" aria-controls="rpIss" data-tab="iss">Issues</button></div>
+      <div class="rp-pane" id="rpSet" role="tabpanel" aria-labelledby="tabSet">
+  <div class="st-row" role="radiogroup" aria-label="Look"><span class="st-l">Look</span><button type="button" role="radio" data-look="original">Original</button><button type="button" role="radio" data-look="paper">Paper</button><button type="button" role="radio" data-look="midnight">Midnight</button></div>
+  <div class="st-row"><span class="st-l">Text size</span><button type="button" class="st-ts" data-ts="-1" aria-label="Smaller text">A-</button><span class="st-tv" aria-live="polite">100%</span><button type="button" class="st-ts" data-ts="1" aria-label="Larger text">A+</button></div>
+  <div class="st-row" role="radiogroup" aria-label="Effects"><span class="st-l">Effects</span><button type="button" role="radio" data-mode="dialup">Dial-up</button><button type="button" role="radio" data-mode="standard">Standard</button></div>
+  <small class="st-note">Dial-up adds the connection screen, slow-loading images and gentle reveals. Standard turns them off. Settings are saved on this device.</small>
+  <button type="button" class="st-reset">Reset settings</button>
+ </div>
+ <div class="rp-pane" id="rpLib" role="tabpanel" aria-labelledby="tabLib" hidden>
+  <small class="st-note">Select any sentence in an article and choose Save this thought. Saved on this device only.</small>
+  <button type="button" class="lib-sec">Save the section I'm reading</button>
+  <ul class="lib-ul"></ul>
+  <button type="button" class="lib-clear" hidden>Remove all</button>
+ </div>
+      <div class="rp-pane" id="rpIss" role="tabpanel" aria-labelledby="tabIss" hidden><small class="st-note">Newer on the left, older on the right.</small><div class="iss-in">{{ISSUE_TILES}}</div></div>
+    </div></div>
+</nav>
+<section class="signoff" aria-label="A note from Hamza"><div class="wrap">
+  <span class="so-end">You made it to the end.</span>
+  <p class="so-line">Some things are worth slowing down for.</p>
+  <details class="so-why">
+    <summary>Read why</summary>
+    <p>I built this experience as a small rebellion against the always-on, always-in-a-hurry internet. Inspired by the slower, more intentional days of dial-up connections, the idea is simple: create a little breathing room, invite curiosity, and give ideas the time they deserve. Not everything needs to happen instantly.</p>
+  </details>
+  <div class="so-sig"><span class="so-by">Editor</span>
+  <div class="bdg" role="img" aria-label="Hamza Sein, product. Real-time networks, AI agents, senior product manager.">
+  <div class="bdg-top"><span class="ic"><i class="b-head"></i></span><b class="nm">HAMZA SEIN</b><span class="tg">PRODUCT<br>DEPT.</span></div>
+  <div class="bdg-line"><span>Real-time networks</span><i>&gt;&gt;&gt;</i><span>AI agents</span><i>&gt;&gt;&gt;</i><span>Senior Product Manager</span></div>
+  <div class="bdg-bot"><svg class="b-mk" viewBox="0 0 134 56" fill="currentColor" aria-hidden="true"><path d="M0 9a9 9 0 0 1 9-9h11v56H9a9 9 0 0 1-9-9z"/><path d="M31 0h10a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9H31z"/><rect x="19" y="22" width="13" height="12"/><path d="M56 10a10 10 0 0 1 10-10h28v14H70v8h-14z"/><rect x="56" y="21" width="38" height="14"/><path d="M80 35h14v11a10 10 0 0 1-10 10H56V42h24z"/><g><rect x="112.0" y="0" width="20.0" height="3"/><rect x="107.8" y="6" width="24.2" height="3"/><rect x="103.6" y="12" width="28.4" height="3"/><rect x="102.0" y="18" width="30.0" height="3"/><rect x="102.0" y="24" width="30.0" height="3"/><rect x="102.0" y="30" width="30.0" height="3"/><rect x="102.0" y="36" width="30.0" height="3"/><rect x="102.0" y="42" width="30.0" height="3"/><rect x="102.0" y="48" width="30.0" height="3"/><rect x="102.0" y="54" width="30.0" height="3"/></g></svg><span class="b-ray"><i></i><i></i><i></i><i></i><i></i></span><span class="b-tx">Telecom to AI<br>Since 2017</span><svg class="b-gl" viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 8a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v26H0zM28 7a10 10 0 1 0 0 20a10 10 0 1 0 0-20z"/><rect x="17" y="38" width="22" height="18" rx="2"/></svg></div>
+</div>
+  </div>
+</div></section>
+
+<footer class="band dark"><div class="wrap">
+  <div class="ft-tools"><button type="button" class="ft-btn" data-open="set">Reading settings</button><button type="button" class="ft-btn" data-open="lib">Saved thoughts</button></div>
+  <p>The Tomorrow Headline by Hamza Sein</p>
+</div></footer>
+<script src="/tomorrow/js/dialup.js"></script>
+<script src="/tomorrow/js/hudnav.js"></script>
+<script src="/tomorrow/js/masthead.js"></script>
+<script src="/tomorrow/js/reading.js"></script>
+<script src="/tomorrow/js/stripfx.js"></script>
+<script src="/tomorrow/js/brandsun.js"></script>
+{{ANALYTICS_BODY}}
+</body>
+</html>

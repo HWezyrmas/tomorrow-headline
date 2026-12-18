@@ -1,0 +1,1 @@
+/* masthead fills the screen under the sketch note */(()=>{const n=document.querySelector(".draft"),set=()=>{if(n)document.documentElement.style.setProperty("--bn",n.offsetHeight+"px")};set();addEventListener("resize",set)})()

@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+.vercel
+public/issues
+*.tsbuildinfo
+next-env.d.ts
