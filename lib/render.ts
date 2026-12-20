@@ -81,9 +81,9 @@ function lead(i: Issue, all: Issue[]) {
     ? { kick: "Next issue", b: newer.title, by: `No. ${pad(newer.n)}, ${newer.dateLabel}` }
     : { kick: "Next", b: i.next?.title || "Next month's headline", by: `No. ${pad(i.n + 1)}, ${monthLabel(nextMonth(i.date))}` };
   const rail: [string, string, string, string][] = [
-    ["#signal", "Signal", i.signal.rail || i.signal.title, "The main story"],
-    ...(i.number ? [["#number", "One number", i.number.rail || i.number.value, i.number.source || "One number"] as [string, string, string, string]] : []),
-    ...(i.build ? [["#build", "Build log", i.build.rail || "What I made this month", "Made this month"] as [string, string, string, string]] : []),
+    ["#signal", "The story", i.signal.rail || i.signal.title, `${i.minutes} min read`],
+    ...(i.number ? [["#number", "The offer price", i.number.rail || i.number.value, "A fact, not a result"] as [string, string, string, string]] : []),
+    ...(i.build ? [["#build", "From my workbench", i.build.rail || "What I made this month", "A side note"] as [string, string, string, string]] : []),
     ["#next", nextLine.kick, nextLine.b, nextLine.by],
   ];
   return `${note}<section class="band dark" id="lead" aria-label="Lead story"><div class="wrap lead">
@@ -94,8 +94,8 @@ function lead(i: Issue, all: Issue[]) {
     <p class="dek">${esc(i.dek)}</p>
     <span class="by">By Hamza Sein&nbsp;&nbsp;/&nbsp;&nbsp;${i.minutes} min read</span>
   </article>
-  <aside class="rail" aria-label="In this issue">
-    <h3>IN THIS ISSUE</h3>
+  <aside class="rail" aria-label="On this page">
+    <h3>ON THIS PAGE</h3>
     <ol>
 ${rail.map(([h, k, b, by]) => `      <li><a href="${h}"><span class="kick">${esc(k)}</span><b>${esc(b)}</b><span class="by">${esc(by)}</span></a></li>`).join("\n")}
     </ol>
@@ -103,20 +103,19 @@ ${rail.map(([h, k, b, by]) => `      <li><a href="${h}"><span class="kick">${esc
 </div></section>`;
 }
 
-const pause = (p: { statement: string; question: string } | undefined, n: string, to: string, label: string) =>
-  p ? `<aside class="intl" aria-label="${label}"><div class="wrap">
-  <span class="intl-n">Section ${n} / 05</span>
+const beforeYouGo = (p: { statement: string; question: string } | undefined) =>
+  p ? `<aside class="intl" aria-label="A question to take with you"><div class="wrap">
+  <span class="intl-n">Before you go</span>
   <p class="intl-s">${esc(p.statement)}</p>
   <p class="intl-q">${esc(p.question)}</p>
-  <a class="intl-go" href="#${to}">Continue reading</a>
 </div></aside>` : "";
 
 function signal(i: Issue) {
   const s = i.signal;
   return `<section class="band light" id="signal" aria-labelledby="sigH"><div class="wrap art">
-  <div class="side"><img src="${BASE}/img/ic-signal.png" alt=""><div><h3>Signal</h3><span class="by">The headline</span></div></div>
+  <div class="side"><img src="${BASE}/img/ic-signal.png" alt=""><div><h3>The story</h3><span class="by">This month</span></div></div>
   <div class="prose">
-    <span class="kick">Signal / No. ${pad(i.n)}</span>
+    <span class="kick">The story / No. ${pad(i.n)}</span>
     <h2 id="sigH">${esc(s.title)}</h2>
 ${i.bodyHtml}
   </div>
@@ -124,18 +123,19 @@ ${i.bodyHtml}
 </div></section>`;
 }
 
-const numberSec = (i: Issue) => !i.number ? "" : `<section class="band mintb" id="number" aria-labelledby="numH"><div class="wrap number">
+const numberSec = (i: Issue) => !i.number ? "" : `<section class="band mintb numsm" id="number" aria-labelledby="numH"><div class="wrap number">
   <div class="big" aria-hidden="true">${esc(i.number.value)}</div>
   <div>
     <img src="${BASE}/img/ic-number.png" alt="">
-    <span class="kick">One number</span>
+    <span class="kick">The offer price</span>
     <p id="numH">${esc(i.number.text)}</p>
     ${i.number.source ? `<span class="src">${esc(i.number.source)}</span>` : ""}
   </div>
 </div></section>`;
 
-const build = (i: Issue) => !i.build ? "" : `<section class="band dark" id="build" aria-labelledby="bldH"><div class="wrap">
-  <div class="sechead"><img src="${BASE}/img/ic-build.png" alt=""><h3 id="bldH">Build log</h3></div>
+const build = (i: Issue) => !i.build ? "" : `<section class="band dark wkb" id="build" aria-labelledby="bldH"><div class="wrap">
+  <div class="sechead"><img src="${BASE}/img/ic-build.png" alt=""><h3 id="bldH">From my workbench</h3></div>
+  <p class="wkb-note">Not part of the story. ${esc(i.build.rail || "What I made this month")}.</p>
   <div class="cards">
 ${i.build.items.map((c) => `    <div class="card"><span class="kick">${esc(c.kind)}</span><b>${esc(c.name)}</b><p>${esc(c.text)}</p>${c.status ? `<span class="st">${esc(c.status)}</span>` : ""}</div>`).join("\n")}
   </div>
@@ -190,10 +190,9 @@ export function renderIssue(i: Issue, all: Issue[] = allIssues(), isHome = false
     RITUAL: `<script>${RITUAL()}</script>`,
     ISSUE_META: `<b>No. ${pad(i.n)}</b>&nbsp;&nbsp;${esc(i.dateLabel)}`,
     LEAD: lead(i, all),
-    PAUSE_1: pause(i.pauses[0], "02", "signal", "A pause before the main story"),
     SIGNAL: signal(i),
     NUMBER: numberSec(i),
-    PAUSE_2: pause(i.pauses[1], "04", "build", "A pause before the build log"),
+    BEFORE_YOU_GO: beforeYouGo(i.pauses[0]),
     BUILD: build(i),
     ARCHIVE: archive(i, all),
     NEXT: next(i, all),

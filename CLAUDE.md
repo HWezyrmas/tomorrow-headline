@@ -35,7 +35,9 @@ Never invent numbers, quotes or results to fill a gap. Leave a clearly marked pl
 4. `draft: true` keeps it off the live site. Set `PREVIEW_DRAFTS=1` on Vercel preview deployments to see drafts there.
 5. Push a branch for a preview link; merge to `main` to publish.
 
-Front matter keys: `number`, `date` (YYYY-MM), `title`, `dek`, `tags`, `cover`, `coverAlt`, `thumb`, `draft`, `signal` (title, rail, image, imageAlt, caption), `oneNumber` (value, text, source, rail), `build` (rail, items[kind, name, text, status]), `next` (title), `pauses` (two items: statement, question).
+On the page, `signal` is called "The story", `oneNumber` is "The offer price" (use it only for a real figure, and say plainly if it is a design or a target, not a result), and `build` is "From my workbench", a quiet side note. Keep the front matter key names.
+
+Front matter keys: `number`, `date` (YYYY-MM), `title`, `dek`, `tags`, `cover`, `coverAlt`, `thumb`, `draft`, `signal` (title, rail, image, imageAlt, caption), `oneNumber` (value, text, source, rail), `build` (rail, items[kind, name, text, status]), `next` (title), `pauses` (one item: statement, question; shown as the "Before you go" card right after the article).
 
 ## Analytics and consent
 

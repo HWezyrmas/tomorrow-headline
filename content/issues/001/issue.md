@@ -1,6 +1,6 @@
 ---
-number: 11
-date: 2027-02
+number: 1
+date: 2026-12
 title: The free Apple Watch that was really a credit check
 dek: How I tried to fix a postpaid offer by moving the risk instead of cutting the price, and why the last click decides everything.
 tags: [Telecom, Product, Go to market]
@@ -18,9 +18,9 @@ signal:
 
 oneNumber:
   value: "25 JD"
-  text: "The monthly price of an iPhone 16 in the offer as designed, paid to the customer's bank. Below any other retailer in the market at the time."
+  text: "a month for the iPhone 16 in the offer as designed, paid to the customer's bank. This is the price we planned, not a sales result. The campaign never launched this way."
   source: From the campaign brief I wrote
-  rail: "25 JD, and who was really paying"
+  rail: The price we designed
 
 build:
   rail: What I made with Claude this month
@@ -33,7 +33,6 @@ next:
 
 pauses:
   - { statement: The cheapest price is rarely the strongest offer., question: Where in your product is someone else already measuring the risk you are paying for? }
-  - { statement: An offer is only as good as its last click., question: "Who owns your checkout, and do they know the whole campaign depends on it?" }
 ---
 
 The operator I worked for had one of the smallest <term def="A mobile plan you pay for after you use it, with a monthly bill and a contract, instead of topping up in advance.">postpaid</term> voice bases in its market. Our CEO was ready to put a very large investment behind our partnership with Apple, on one condition. We had to come back with a value proposition the market would actually believe.

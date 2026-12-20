@@ -43,7 +43,7 @@ if(calm()&&"IntersectionObserver" in window){
   setTimeout(()=>$$(".rv").forEach(x=>{const r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)x.classList.add("in")}),6000);
 }
 /* ---------- progress from the page's real sections (shown on the dock edge and in the reader panel) ---------- */
-const secs=[["Lead story",$("#lead")],["Signal",$("#signal")],["One number",$("#number")],["Build log",$("#build")]].filter(x=>x[1]);
+const secs=[["Lead story",$("#lead")],["The story",$("#signal")],["The offer price",$("#number")],["From my workbench",$("#build")]].filter(x=>x[1]);
 const words=secs.reduce((n,[,el])=>n+(el.innerText.trim().split(/\s+/).length),0),mins=Math.max(1,Math.round(words/220));
 const prog=$(".hn-prog");
 const fired=new Set(),seenSec=new Set();let opened=false,raf=0,curI=0,saveT=0;
