@@ -5,7 +5,7 @@ title: The free Apple Watch that was really a credit check
 dek: How I tried to fix a postpaid offer by moving the risk instead of cutting the price, and why the last click decides everything.
 tags: [Telecom, Product, Go to market]
 cover: cover.webp
-coverAlt: Placeholder cover until the real image is made
+coverAlt: A neon rooftop billboard showing a smartphone and a smartwatch under a price tag, with a credit card sliding into its side like a key
 thumb: thumb.webp
 draft: true
 
@@ -13,7 +13,7 @@ signal:
   title: "I didn't cut the price. I moved the risk."
   rail: The offer that never launched
   image: story.webp
-  imageAlt: Placeholder story image until the real one is made
+  imageAlt: A friendly robot behind a bank counter hands a glowing smartwatch to a customer, under a credit card with a shield and a tick
   caption: Illustration for this month's story
 
 oneNumber:
