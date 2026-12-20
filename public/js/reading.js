@@ -35,7 +35,8 @@ const groups=[[".lead .tags",".lead h2",".lead .dek",".lead .lead-art",".lead .b
   [".intl-n",".intl-s",".intl-q",".intl-go"]];
 if(calm()&&"IntersectionObserver" in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-    (window.__ritualDone||Promise.resolve()).then(()=>e.target._rv.forEach(x=>x.classList.add("in")))}),{threshold:.2});
+    (window.__ritualDone||Promise.resolve()).then(()=>e.target._rv.forEach(x=>x.classList.add("in")))}),{threshold:0,rootMargin:"0px 0px -18% 0px"});
+  /* threshold 0 + a margin: a long article can never be 20% on screen at once, which left it hidden */
   groups.forEach(g=>{const roots=g[0].startsWith(".intl")?$$(".intl"):[document.querySelector(g[1])?.closest("section")];
     roots.forEach(root=>{if(!root)return;const els=[];g.forEach((q,i)=>root.querySelectorAll(q.replace(/^(\.lead|#signal) /,"")).forEach(x=>{if(!x.classList.contains("rv")){x.classList.add("rv");x.style.setProperty("--d",(i*.12)+"s");els.push(x)}}));
       root._rv=els;io.observe(root)})});
