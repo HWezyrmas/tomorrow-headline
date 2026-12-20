@@ -7,7 +7,7 @@ tags: [Telecom, Product, Go to market]
 cover: cover.webp
 coverAlt: A neon rooftop billboard showing a smartphone and a smartwatch under a price tag, with a credit card sliding into its side like a key
 thumb: thumb.webp
-draft: true
+draft: false
 
 signal:
   title: "I didn't cut the price. I moved the risk."
@@ -27,9 +27,6 @@ build:
   items:
     - { kind: This magazine, name: The Tomorrow Headline, text: "A masthead that assembles itself when the page loads, and a strip where my head turns slowly while the icons shuffle.", status: Live }
     - { kind: Title sequence, name: hamzasein.com intro, text: "A 15 second ident made from 148 pictograms and my own head, cut like a TV title sequence.", status: In progress }
-
-next:
-  title: "Placeholder: next month's headline"
 
 pauses:
   - { statement: The cheapest price is rarely the strongest offer., question: Where in your product is someone else already measuring the risk you are paying for? }
